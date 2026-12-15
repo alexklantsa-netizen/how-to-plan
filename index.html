@@ -4,7 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How To Plan? — Design your home, room by room</title>
-<meta name="description" content="A cozy floor-planning and interior design studio. Draw rooms, furnish them, walk through in 3D. Download for Windows or open it in your browser." />
+<meta name="description" content="A cozy floor-planning and interior design studio. Draw rooms, furnish them, walk through your home in 3D and record a video tour. Download for Windows or open it in your browser." />
+<meta name="theme-color" content="#6B4429" />
+<meta property="og:title" content="How To Plan? — Design your home, room by room" />
+<meta property="og:description" content="Draw to the metre, furnish with 170+ real-size pieces, then walk through your home in 3D." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="shots/plan.jpg" />
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="app/favicon.svg" type="image/svg+xml" />
 <style>
@@ -108,6 +113,29 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 
+  /* stats strip */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .stat { text-align: center; padding: 18px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+  .stat b { display: block; font-family: var(--serif); font-size: 32px; color: var(--walnut); line-height: 1.1; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+  .gallery .col { display: grid; gap: 22px; }
+  figure.shot { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 48px -30px rgba(59,38,24,.4); display: flex; flex-direction: column; }
+  figure.shot .img { background: var(--cream-2); overflow: hidden; flex: 1; min-height: 0; }
+  figure.shot img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s ease; }
+  figure.shot:hover img { transform: scale(1.025); }
+  figure.shot figcaption { padding: 16px 20px 18px; }
+  figure.shot figcaption b { display: block; font-family: var(--serif); font-size: 19px; color: var(--espresso); }
+  figure.shot figcaption span { font-size: 14.5px; color: var(--muted); }
+  .gallery .tall .img { aspect-ratio: 1 / 1; flex: none; }
+  .gallery .col figure .img { aspect-ratio: 16 / 9; flex: none; }
+
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--walnut); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 8px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--oak); outline-offset: 3px; border-radius: 8px; }
+
   /* gentle motion: soft fade-and-rise on scroll, small hover lifts */
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
@@ -134,10 +162,13 @@
     .grid, .steps { grid-template-columns: 1fr; }
     .nav nav a:not(.btn) { display: none; }
     .plan-card { transform: none; }
+    .gallery { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#features">Skip to content</a>
 <div class="wood"></div>
 <header class="nav">
   <div class="wrap">
@@ -147,6 +178,7 @@
     </a>
     <nav>
       <a href="#features">Features</a>
+      <a href="#see">See it</a>
       <a href="#how">How it works</a>
       <a href="#faq">Questions</a>
       <a class="btn btn-primary small" href="#download">Download</a>
@@ -160,7 +192,7 @@
       <div>
         <span class="eyebrow">Floor planner &amp; interior studio</span>
         <h1>Plan a home that feels <em>warm</em> before you build it.</h1>
-        <p class="lead">Draw your rooms to the metre, fill them with real-size furniture, then step inside in 3D. Everything runs on your own computer — no account, no subscription.</p>
+        <p class="lead">Draw your rooms to the metre, fill them with real-size furniture, then walk through your home in 3D — or record a video tour of it. Everything runs on your own computer: no account, no subscription.</p>
         <div class="cta">
           <a class="btn btn-primary" href="downloads/HowToPlan.exe" download>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
@@ -171,36 +203,17 @@
         <p class="fine">Windows 10 / 11 · single file, about 126&nbsp;MB · no installer needed</p>
       </div>
 
-      <div class="plan-card" aria-hidden="true">
+      <div class="plan-card">
         <div class="bar"><i></i><i></i><i></i></div>
-        <svg viewBox="0 0 520 380">
-          <defs>
-            <pattern id="plank" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#D8B48C"/><path d="M0 11.5h40M22 0v12" stroke="#C39B70" stroke-width="1"/></pattern>
-            <pattern id="plank2" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#E6CBA6"/><path d="M0 11.5h40M10 0v12" stroke="#D2B38A" stroke-width="1"/></pattern>
-          </defs>
-          <rect width="520" height="380" fill="#F7F0E3"/>
-          <g stroke="#E8DCC6" stroke-width="1"><path d="M0 60h520M0 120h520M0 180h520M0 240h520M0 300h520M0 360h520M60 0v380M120 0v380M180 0v380M240 0v380M300 0v380M360 0v380M420 0v380M480 0v380"/></g>
-          <rect x="60" y="60" width="240" height="180" fill="url(#plank)"/>
-          <rect x="300" y="60" width="150" height="120" fill="url(#plank2)"/>
-          <rect x="300" y="180" width="150" height="120" fill="#EADFCB"/>
-          <rect x="60" y="240" width="240" height="60" fill="#E4D6BE"/>
-          <g fill="none" stroke="#3B2618" stroke-width="9" stroke-linejoin="miter">
-            <path d="M60 60H450V300H60Z"/><path d="M300 60V300"/><path d="M60 240H300"/><path d="M300 180H450"/>
-          </g>
-          <g fill="#F7F0E3"><rect x="150" y="54" width="70" height="12"/><rect x="296" y="110" width="12" height="40"/><rect x="190" y="234" width="50" height="12"/><rect x="296" y="230" width="12" height="40"/></g>
-          <!-- bed -->
-          <rect x="84" y="82" width="92" height="104" rx="8" fill="#B8C4AE" stroke="#6E7F66" stroke-width="2"/>
-          <rect x="90" y="88" width="38" height="20" rx="6" fill="#F7F0E3"/><rect x="132" y="88" width="38" height="20" rx="6" fill="#F7F0E3"/>
-          <!-- sofa -->
-          <path d="M330 90h92v56h-30v-24h-62z" fill="#A98568" stroke="#6B4429" stroke-width="2"/>
-          <ellipse cx="372" cy="150" rx="22" ry="14" fill="#E6CBA6" stroke="#6B4429" stroke-width="1.5"/>
-          <!-- table -->
-          <circle cx="375" cy="240" r="30" fill="#C9A27E" stroke="#6B4429" stroke-width="2"/>
-          <g fill="#F7F0E3" stroke="#6B4429"><circle cx="375" cy="196" r="9"/><circle cx="375" cy="284" r="9"/><circle cx="331" cy="240" r="9"/><circle cx="419" cy="240" r="9"/></g>
-          <!-- plant -->
-          <circle cx="270" cy="86" r="14" fill="#5E8561"/><circle cx="266" cy="82" r="8" fill="#7FA078"/>
-          <text x="180" y="215" font-family="Georgia,serif" font-size="15" fill="#3B2618" text-anchor="middle">Bedroom · 10.2 m²</text>
-        </svg>
+        <img src="shots/plan.jpg" width="1360" height="1305" alt="A furnished two-bedroom floor plan drawn in How To Plan?, with dimensions on every wall" style="width:100%;height:auto;display:block;border-radius:14px" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="wrap" style="display:block;margin-top:44px">
+      <div class="stats reveal">
+        <div class="stat"><b>170+</b><span>real-size furniture pieces</span></div>
+        <div class="stat"><b>1&nbsp;m&sup2;</b><span>per grid square, always to scale</span></div>
+        <div class="stat"><b>3D</b><span>walk-through &amp; video tour</span></div>
+        <div class="stat"><b>0</b><span>accounts, ads or subscriptions</span></div>
       </div>
     </div>
   </section>
@@ -213,16 +226,44 @@
       </div>
       <div class="grid">
         <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg></div><h3>Draw to the metre</h3><p>One grid square is one square metre. Walls and rooms snap cleanly, with dimensions shown as you work.</p></div>
-        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6M5 18v2M19 18v2M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3"/></svg></div><h3>150+ real-size pieces</h3><p>Sofas, beds, kitchens, bathrooms, desks, stairs — all with true dimensions. Rotate, resize, or drag them in.</p></div>
-        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>Walk through in 3D</h3><p>Orbit the plan, then step inside: walk around yourself, or sit back and watch an automatic video tour through every room.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6M5 18v2M19 18v2M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3"/></svg></div><h3>170+ real-size pieces</h3><p>Sofas, beds, kitchens, bathrooms, desks, computers, a bike trainer, even a cleaner bot — all with true dimensions.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Auto-furnish a room</h3><p>One click gives any room a sensible starter layout — a bed with side tables, a sofa facing the TV, a kitchen run — and doors stay clear.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>Walk through in 3D</h3><p>Orbit the plan, then step inside. Walk around with W A S D and see the same home from eye level.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Record a video tour</h3><p>An automatic tour walks you through every room with name captions. Press Record to save it as a video file.</p></div>
         <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.7 0 2-1.2 1.4-2.2-.7-1.2 0-2.3 1.3-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/></svg></div><h3>Oak, birch, walnut</h3><p>Paint floors and walls with wood, tile and colour palettes that suit a warm, lived-in home.</p></div>
         <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3>Ready-made templates</h3><p>Start from a studio, a one-bedroom, or a two-floor family house — or from a blank page.</p></div>
-        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div><h3>Export &amp; share</h3><p>Save as PNG or a to-scale PDF, or export your project file and open it on any other computer.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg></div><h3>PDF with a parts list</h3><p>Export a to-scale PDF with room areas and a furniture schedule, a PNG, a 3D picture, or the project file.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h10v10H9zM5 15V5h10"/></svg></div><h3>Copy, paste, undo</h3><p>Copy furniture between rooms and floors, duplicate whole rooms, and undo or redo anything.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="download" class="band">
+  <section id="see" class="band">
+    <div class="wrap">
+      <div class="center reveal">
+        <h2>See it in action</h2>
+        <p class="sub">Real screens from the app — the same plan, drawn, cut away, and walked through.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot tall reveal">
+          <div class="img"><img src="shots/iso.jpg" width="800" height="794" loading="lazy" alt="Cutaway 3D view of the furnished two-bedroom apartment" /></div>
+          <figcaption><b>Cutaway 3D</b><span>Lower the walls to see every room at once, then spin it around.</span></figcaption>
+        </figure>
+        <div class="col">
+          <figure class="shot reveal">
+            <div class="img"><img src="shots/inside-1.jpg" width="800" height="794" loading="lazy" alt="Eye-level view of the living room: corner sofa, bookshelf, TV unit and a panelled door" /></div>
+            <figcaption><b>Step inside</b><span>Doors with frames and handles, shelves full of books, real cushions.</span></figcaption>
+          </figure>
+          <figure class="shot reveal">
+            <div class="img"><img src="shots/inside-2.jpg" width="800" height="794" loading="lazy" alt="Another eye-level view of the living room, looking through double doors into the kitchen" /></div>
+            <figcaption><b>Every angle</b><span>Walk it yourself, or let the video tour glide room to room.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
     <div class="wrap">
       <div class="center reveal">
         <h2>Get How To Plan?</h2>
@@ -247,7 +288,7 @@
     </div>
   </section>
 
-  <section id="how">
+  <section id="how" class="band">
     <div class="wrap">
       <div class="center reveal"><h2>Up and running in a minute</h2><p class="sub">Three steps, no setup.</p></div>
       <div class="steps">
@@ -258,11 +299,14 @@
     </div>
   </section>
 
-  <section id="faq" class="band">
+  <section id="faq">
     <div class="wrap" style="max-width:780px">
       <div class="center reveal"><h2>Good to know</h2></div>
       <details class="reveal"><summary>Windows says “Windows protected your PC”</summary><p>The app isn’t code-signed yet, so SmartScreen warns about any unknown program. Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
       <details class="reveal"><summary>Where are my projects stored?</summary><p>On your own computer, inside the app. Nothing is uploaded. To move a project to another computer, use <b>Export → Project data</b> and then <b>Import</b> on the other side.</p></details>
+      <details class="reveal"><summary>How do I walk through my home?</summary><p>Switch to <b>3D</b>, then press <b>Walk</b>. Move with <code>W A S D</code> (hold <code>Shift</code> to run), drag the mouse to look around, and press <code>Esc</code> to leave. Walls and furniture stop you, just like in a real room.</p></details>
+      <details class="reveal"><summary>Can I record a video of the tour?</summary><p>Yes. Press <b>Tour</b> for an automatic walk through every room, then <b>Record</b>. One full lap is saved as a video file, with the room names shown as captions.</p></details>
+      <details class="reveal"><summary>What does Auto-furnish do?</summary><p>Select a room and press <b>Auto-furnish this room</b>. It adds a starter layout for that kind of room — bed and wardrobe, sofa and TV, kitchen units, desk and chair — keeping doors and windows clear. Not what you wanted? <code>Ctrl+Z</code> undoes it.</p></details>
       <details class="reveal"><summary>Does it work on Mac or Linux?</summary><p>The downloadable app is for Windows. On Mac, Linux or a tablet, use the browser version above.</p></details>
       <details class="reveal"><summary>Does it need an internet connection?</summary><p>No. Once downloaded, the Windows app works completely offline.</p></details>
     </div>
@@ -271,7 +315,7 @@
 
 <footer>
   <div class="wood" style="position:absolute;left:0;right:0;margin-top:-34px"></div>
-  <div class="wrap"><span>© How To Plan? — made for cozy homes.</span><span>Floor plans · Furniture · 3D</span></div>
+  <div class="wrap"><span>© How To Plan? — made for cozy homes.</span><span>Floor plans · Furniture · 3D · Video tours</span></div>
 </footer>
 <script>
   (function () {
