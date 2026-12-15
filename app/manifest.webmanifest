@@ -1,0 +1,14 @@
+{
+  "name": "How To Plan? — Floor plan & interior designer",
+  "short_name": "How To Plan?",
+  "description": "Draw floor plans, furnish rooms and walk through your home in 3D.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#315C49",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
