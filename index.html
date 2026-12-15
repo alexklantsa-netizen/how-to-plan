@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How To Plan? — Design your home, room by room</title>
 <meta name="description" content="A cozy floor-planning and interior design studio. Draw rooms, furnish them, walk through in 3D. Download for Windows or open it in your browser." />
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="app/favicon.svg" type="image/svg+xml" />
 <style>
   :root {
@@ -106,6 +107,28 @@
   footer { background: var(--espresso); color: #D9C6AD; padding: 34px 0; font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+
+  /* gentle motion: soft fade-and-rise on scroll, small hover lifts */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .grid > .reveal:nth-child(3n+2), .js .steps > .reveal:nth-child(3n+2) { transition-delay: .08s; }
+  .js .grid > .reveal:nth-child(3n+3), .js .steps > .reveal:nth-child(3n+3) { transition-delay: .16s; }
+  .js .dl > .reveal:nth-child(2) { transition-delay: .1s; }
+  .card, .step { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .grid .card:hover, .steps .step:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(59,38,24,.35); border-color: #D6C4A6; }
+  .nav nav a { transition: color .2s ease; }
+  details { transition: border-color .2s ease, background-color .2s ease; }
+  details:hover { border-color: #D6C4A6; }
+  summary::after { transition: transform .2s ease; }
+  .js .hero .wrap > * { animation: rise .7s ease both; }
+  .js .hero .wrap > *:nth-child(2) { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal, .js .hero .wrap > * { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+    .btn, .card, .step { transition: none; }
+  }
+
   @media (max-width: 860px) {
     .hero .wrap, .dl { grid-template-columns: 1fr; }
     .grid, .steps { grid-template-columns: 1fr; }
@@ -184,36 +207,36 @@
 
   <section id="features">
     <div class="wrap">
-      <div class="center">
+      <div class="center reveal">
         <h2>Everything you need, nothing you don’t</h2>
         <p class="sub">A calm, uncluttered studio with the tools of a proper planner.</p>
       </div>
       <div class="grid">
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg></div><h3>Draw to the metre</h3><p>One grid square is one square metre. Walls and rooms snap cleanly, with dimensions shown as you work.</p></div>
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6M5 18v2M19 18v2M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3"/></svg></div><h3>100+ real-size pieces</h3><p>Sofas, beds, kitchens, bathrooms, desks, stairs — all with true dimensions. Rotate, resize, or drag them in.</p></div>
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>Walk through in 3D</h3><p>Orbit, go isometric, or drop to eye level. The 3D view is built live from your plan, floors and all.</p></div>
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.7 0 2-1.2 1.4-2.2-.7-1.2 0-2.3 1.3-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/></svg></div><h3>Oak, birch, walnut</h3><p>Paint floors and walls with wood, tile and colour palettes that suit a warm, lived-in home.</p></div>
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3>Ready-made templates</h3><p>Start from a studio, a one-bedroom, or a two-floor family house — or from a blank page.</p></div>
-        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div><h3>Export &amp; share</h3><p>Save as PNG or a to-scale PDF, or export your project file and open it on any other computer.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg></div><h3>Draw to the metre</h3><p>One grid square is one square metre. Walls and rooms snap cleanly, with dimensions shown as you work.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6M5 18v2M19 18v2M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3"/></svg></div><h3>150+ real-size pieces</h3><p>Sofas, beds, kitchens, bathrooms, desks, stairs — all with true dimensions. Rotate, resize, or drag them in.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>Walk through in 3D</h3><p>Orbit, go isometric, or drop to eye level. The 3D view is built live from your plan, floors and all.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.7 0 2-1.2 1.4-2.2-.7-1.2 0-2.3 1.3-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/></svg></div><h3>Oak, birch, walnut</h3><p>Paint floors and walls with wood, tile and colour palettes that suit a warm, lived-in home.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3>Ready-made templates</h3><p>Start from a studio, a one-bedroom, or a two-floor family house — or from a blank page.</p></div>
+        <div class="card reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div><h3>Export &amp; share</h3><p>Save as PNG or a to-scale PDF, or export your project file and open it on any other computer.</p></div>
       </div>
     </div>
   </section>
 
   <section id="download" class="band">
     <div class="wrap">
-      <div class="center">
+      <div class="center reveal">
         <h2>Get How To Plan?</h2>
         <p class="sub">Use the Windows app, or open it right here in any modern browser — on this computer or another.</p>
       </div>
       <div class="dl">
-        <div class="card main">
+        <div class="card main reveal">
           <span class="tag">Recommended</span>
           <h3>Windows app</h3>
           <p>One portable file. Double-click and start planning — works offline and keeps your projects on your PC.</p>
           <a class="btn" href="downloads/HowToPlan.exe" download>Download HowToPlan.exe</a>
           <span class="meta">Windows 10 / 11 · 64-bit · about 126 MB</span>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <span class="tag" style="color:var(--moss)">No download</span>
           <h3>Use it in your browser</h3>
           <p>The full app, nothing to install. Projects are saved in that browser on that computer, so export a project file to move it elsewhere.</p>
@@ -226,22 +249,22 @@
 
   <section id="how">
     <div class="wrap">
-      <div class="center"><h2>Up and running in a minute</h2><p class="sub">Three steps, no setup.</p></div>
+      <div class="center reveal"><h2>Up and running in a minute</h2><p class="sub">Three steps, no setup.</p></div>
       <div class="steps">
-        <div class="step"><h3>Download</h3><p>Press the download button and save <code>HowToPlan.exe</code> anywhere — Desktop, a USB stick, a shared drive.</p></div>
-        <div class="step"><h3>Double-click</h3><p>It opens straight away. No installer, no admin rights, no internet connection required.</p></div>
-        <div class="step"><h3>Start designing</h3><p>Pick a template or a blank page, draw, furnish, and switch to 3D to see how it feels.</p></div>
+        <div class="step reveal"><h3>Download</h3><p>Press the download button and save <code>HowToPlan.exe</code> anywhere — Desktop, a USB stick, a shared drive.</p></div>
+        <div class="step reveal"><h3>Double-click</h3><p>It opens straight away. No installer, no admin rights, no internet connection required.</p></div>
+        <div class="step reveal"><h3>Start designing</h3><p>Pick a template or a blank page, draw, furnish, and switch to 3D to see how it feels.</p></div>
       </div>
     </div>
   </section>
 
   <section id="faq" class="band">
     <div class="wrap" style="max-width:780px">
-      <div class="center"><h2>Good to know</h2></div>
-      <details><summary>Windows says “Windows protected your PC”</summary><p>The app isn’t code-signed yet, so SmartScreen warns about any unknown program. Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
-      <details><summary>Where are my projects stored?</summary><p>On your own computer, inside the app. Nothing is uploaded. To move a project to another computer, use <b>Export → Project data</b> and then <b>Import</b> on the other side.</p></details>
-      <details><summary>Does it work on Mac or Linux?</summary><p>The downloadable app is for Windows. On Mac, Linux or a tablet, use the browser version above.</p></details>
-      <details><summary>Does it need an internet connection?</summary><p>No. Once downloaded, the Windows app works completely offline.</p></details>
+      <div class="center reveal"><h2>Good to know</h2></div>
+      <details class="reveal"><summary>Windows says “Windows protected your PC”</summary><p>The app isn’t code-signed yet, so SmartScreen warns about any unknown program. Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+      <details class="reveal"><summary>Where are my projects stored?</summary><p>On your own computer, inside the app. Nothing is uploaded. To move a project to another computer, use <b>Export → Project data</b> and then <b>Import</b> on the other side.</p></details>
+      <details class="reveal"><summary>Does it work on Mac or Linux?</summary><p>The downloadable app is for Windows. On Mac, Linux or a tablet, use the browser version above.</p></details>
+      <details class="reveal"><summary>Does it need an internet connection?</summary><p>No. Once downloaded, the Windows app works completely offline.</p></details>
     </div>
   </section>
 </main>
@@ -250,6 +273,17 @@
   <div class="wood" style="position:absolute;left:0;right:0;margin-top:-34px"></div>
   <div class="wrap"><span>© How To Plan? — made for cozy homes.</span><span>Floor plans · Furniture · 3D</span></div>
 </footer>
+<script>
+  (function () {
+    document.documentElement.classList.add('js')
+    var els = document.querySelectorAll('.reveal')
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in') }); return }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) } })
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+    els.forEach(function (e) { io.observe(e) })
+  })()
+</script>
 <script src="config.js"></script>
 <script>
   if (window.HTP_EXE_URL) document.querySelectorAll('a[href="downloads/HowToPlan.exe"]').forEach(function (a) { a.href = window.HTP_EXE_URL })
