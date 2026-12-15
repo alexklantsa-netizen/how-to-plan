@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How To Plan? — Design your home, room by room</title>
+<meta name="description" content="A cozy floor-planning and interior design studio. Draw rooms, furnish them, walk through in 3D. Download for Windows or open it in your browser." />
+<link rel="icon" href="app/favicon.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --cream: #F7F0E3;
+    --cream-2: #EFE5D2;
+    --paper: #FFFBF3;
+    --oak: #C9A27E;
+    --walnut: #6B4429;
+    --espresso: #3B2618;
+    --moss: #4C6A52;
+    --ink: #3A2C22;
+    --muted: #7C6A5A;
+    --line: #E2D4BC;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+  /* wood strip */
+  .wood {
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 46px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 5px),
+      linear-gradient(180deg, #8a5c39, #6b4429);
+  }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(247,240,227,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--espresso); text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; }
+  .nav nav { display: flex; gap: 26px; align-items: center; font-size: 15px; }
+  .nav nav a { text-decoration: none; color: var(--muted); }
+  .nav nav a:hover { color: var(--espresso); }
+  .nav nav a.btn, .nav nav a.btn:hover { color: #FFF7EA; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 26px; font: 600 16px var(--sans); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--walnut); color: #FFF7EA; box-shadow: 0 6px 0 var(--espresso), 0 14px 24px rgba(59,38,24,.22); }
+  .btn-primary:hover { background: #7a4e2f; }
+  .btn-primary:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--espresso); }
+  .btn-ghost { background: transparent; color: var(--walnut); border-color: var(--walnut); }
+  .btn-ghost:hover { background: rgba(107,68,41,.08); }
+  .btn.small { padding: 9px 18px; font-size: 14px; box-shadow: none; }
+
+  .hero { padding: 72px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--cream-2); border: 1px solid var(--line); color: var(--walnut); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }
+  h1 { font-family: var(--serif); font-size: clamp(38px, 5.4vw, 64px); line-height: 1.06; margin: 18px 0 18px; color: var(--espresso); letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: var(--walnut); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 30em; }
+  .cta { display: flex; gap: 16px; flex-wrap: wrap; margin: 30px 0 14px; }
+  .fine { font-size: 14px; color: var(--muted); }
+
+  .plan-card { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 18px; box-shadow: 0 30px 60px -24px rgba(59,38,24,.35); transform: rotate(1.2deg); }
+  .plan-card .bar { display: flex; gap: 7px; padding: 4px 6px 12px; }
+  .plan-card .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .plan-card svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+
+  section { padding: 76px 0; }
+  .center { text-align: center; }
+  h2 { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); margin: 0 0 12px; color: var(--espresso); }
+  .sub { color: var(--muted); max-width: 36em; margin: 0 auto 44px; font-size: 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+  .card .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--cream-2); display: grid; place-items: center; margin-bottom: 16px; color: var(--walnut); }
+  .card h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 6px; color: var(--espresso); }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .band { background: var(--cream-2); border-block: 1px solid var(--line); }
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .dl .card { padding: 34px; display: flex; flex-direction: column; gap: 14px; }
+  .dl .card.main { background: var(--walnut); border-color: var(--espresso); color: #FFF7EA; }
+  .dl .card.main h3 { color: #fff; }
+  .dl .card.main p { color: #E8D6BF; }
+  .dl .card.main .btn { background: var(--cream); color: var(--espresso); box-shadow: 0 6px 0 rgba(0,0,0,.35); align-self: flex-start; }
+  .dl .card .btn { align-self: flex-start; }
+  .tag { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+  .meta { font-size: 14px; opacity: .85; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { position: relative; padding: 26px 26px 26px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; }
+  .step::before { counter-increment: s; content: counter(s); font-family: var(--serif); font-size: 44px; font-weight: 700; color: var(--oak); line-height: 1; display: block; margin-bottom: 8px; }
+  .step h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 20px; color: var(--espresso); }
+  .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--espresso); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--walnut); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+  code { background: var(--cream-2); padding: 2px 7px; border-radius: 6px; font-size: .92em; }
+
+  footer { background: var(--espresso); color: #D9C6AD; padding: 34px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .dl { grid-template-columns: 1fr; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    .nav nav a:not(.btn) { display: none; }
+    .plan-card { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wood"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6B4429"/><path d="M8 9h7v6h9v8H8z" fill="none" stroke="#F7F0E3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="21" cy="11" r="2.2" fill="#C9A27E"/></svg>
+      How To Plan?
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn-primary small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Floor planner &amp; interior studio</span>
+        <h1>Plan a home that feels <em>warm</em> before you build it.</h1>
+        <p class="lead">Draw your rooms to the metre, fill them with real-size furniture, then step inside in 3D. Everything runs on your own computer — no account, no subscription.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="downloads/HowToPlan.exe" download>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="app/index.html">Open in your browser</a>
+        </div>
+        <p class="fine">Windows 10 / 11 · single file, about 126&nbsp;MB · no installer needed</p>
+      </div>
+
+      <div class="plan-card" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <svg viewBox="0 0 520 380">
+          <defs>
+            <pattern id="plank" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#D8B48C"/><path d="M0 11.5h40M22 0v12" stroke="#C39B70" stroke-width="1"/></pattern>
+            <pattern id="plank2" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#E6CBA6"/><path d="M0 11.5h40M10 0v12" stroke="#D2B38A" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="520" height="380" fill="#F7F0E3"/>
+          <g stroke="#E8DCC6" stroke-width="1"><path d="M0 60h520M0 120h520M0 180h520M0 240h520M0 300h520M0 360h520M60 0v380M120 0v380M180 0v380M240 0v380M300 0v380M360 0v380M420 0v380M480 0v380"/></g>
+          <rect x="60" y="60" width="240" height="180" fill="url(#plank)"/>
+          <rect x="300" y="60" width="150" height="120" fill="url(#plank2)"/>
+          <rect x="300" y="180" width="150" height="120" fill="#EADFCB"/>
+          <rect x="60" y="240" width="240" height="60" fill="#E4D6BE"/>
+          <g fill="none" stroke="#3B2618" stroke-width="9" stroke-linejoin="miter">
+            <path d="M60 60H450V300H60Z"/><path d="M300 60V300"/><path d="M60 240H300"/><path d="M300 180H450"/>
+          </g>
+          <g fill="#F7F0E3"><rect x="150" y="54" width="70" height="12"/><rect x="296" y="110" width="12" height="40"/><rect x="190" y="234" width="50" height="12"/><rect x="296" y="230" width="12" height="40"/></g>
+          <!-- bed -->
+          <rect x="84" y="82" width="92" height="104" rx="8" fill="#B8C4AE" stroke="#6E7F66" stroke-width="2"/>
+          <rect x="90" y="88" width="38" height="20" rx="6" fill="#F7F0E3"/><rect x="132" y="88" width="38" height="20" rx="6" fill="#F7F0E3"/>
+          <!-- sofa -->
+          <path d="M330 90h92v56h-30v-24h-62z" fill="#A98568" stroke="#6B4429" stroke-width="2"/>
+          <ellipse cx="372" cy="150" rx="22" ry="14" fill="#E6CBA6" stroke="#6B4429" stroke-width="1.5"/>
+          <!-- table -->
+          <circle cx="375" cy="240" r="30" fill="#C9A27E" stroke="#6B4429" stroke-width="2"/>
+          <g fill="#F7F0E3" stroke="#6B4429"><circle cx="375" cy="196" r="9"/><circle cx="375" cy="284" r="9"/><circle cx="331" cy="240" r="9"/><circle cx="419" cy="240" r="9"/></g>
+          <!-- plant -->
+          <circle cx="270" cy="86" r="14" fill="#5E8561"/><circle cx="266" cy="82" r="8" fill="#7FA078"/>
+          <text x="180" y="215" font-family="Georgia,serif" font-size="15" fill="#3B2618" text-anchor="middle">Bedroom · 10.2 m²</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="center">
+        <h2>Everything you need, nothing you don’t</h2>
+        <p class="sub">A calm, uncluttered studio with the tools of a proper planner.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg></div><h3>Draw to the metre</h3><p>One grid square is one square metre. Walls and rooms snap cleanly, with dimensions shown as you work.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 013-3h12a3 3 0 013 3v6M5 18v2M19 18v2M7 9V6a2 2 0 012-2h6a2 2 0 012 2v3"/></svg></div><h3>100+ real-size pieces</h3><p>Sofas, beds, kitchens, bathrooms, desks, stairs — all with true dimensions. Rotate, resize, or drag them in.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div><h3>Walk through in 3D</h3><p>Orbit, go isometric, or drop to eye level. The 3D view is built live from your plan, floors and all.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.7 0 2-1.2 1.4-2.2-.7-1.2 0-2.3 1.3-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/></svg></div><h3>Oak, birch, walnut</h3><p>Paint floors and walls with wood, tile and colour palettes that suit a warm, lived-in home.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3>Ready-made templates</h3><p>Start from a studio, a one-bedroom, or a two-floor family house — or from a blank page.</p></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></div><h3>Export &amp; share</h3><p>Save as PNG or a to-scale PDF, or export your project file and open it on any other computer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="band">
+    <div class="wrap">
+      <div class="center">
+        <h2>Get How To Plan?</h2>
+        <p class="sub">Use the Windows app, or open it right here in any modern browser — on this computer or another.</p>
+      </div>
+      <div class="dl">
+        <div class="card main">
+          <span class="tag">Recommended</span>
+          <h3>Windows app</h3>
+          <p>One portable file. Double-click and start planning — works offline and keeps your projects on your PC.</p>
+          <a class="btn" href="downloads/HowToPlan.exe" download>Download HowToPlan.exe</a>
+          <span class="meta">Windows 10 / 11 · 64-bit · about 126 MB</span>
+        </div>
+        <div class="card">
+          <span class="tag" style="color:var(--moss)">No download</span>
+          <h3>Use it in your browser</h3>
+          <p>The full app, nothing to install. Projects are saved in that browser on that computer, so export a project file to move it elsewhere.</p>
+          <a class="btn btn-ghost" href="app/index.html">Open the web app</a>
+          <span class="meta" style="color:var(--muted)">Chrome, Edge, Firefox or Safari</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="center"><h2>Up and running in a minute</h2><p class="sub">Three steps, no setup.</p></div>
+      <div class="steps">
+        <div class="step"><h3>Download</h3><p>Press the download button and save <code>HowToPlan.exe</code> anywhere — Desktop, a USB stick, a shared drive.</p></div>
+        <div class="step"><h3>Double-click</h3><p>It opens straight away. No installer, no admin rights, no internet connection required.</p></div>
+        <div class="step"><h3>Start designing</h3><p>Pick a template or a blank page, draw, furnish, and switch to 3D to see how it feels.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap" style="max-width:780px">
+      <div class="center"><h2>Good to know</h2></div>
+      <details><summary>Windows says “Windows protected your PC”</summary><p>The app isn’t code-signed yet, so SmartScreen warns about any unknown program. Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+      <details><summary>Where are my projects stored?</summary><p>On your own computer, inside the app. Nothing is uploaded. To move a project to another computer, use <b>Export → Project data</b> and then <b>Import</b> on the other side.</p></details>
+      <details><summary>Does it work on Mac or Linux?</summary><p>The downloadable app is for Windows. On Mac, Linux or a tablet, use the browser version above.</p></details>
+      <details><summary>Does it need an internet connection?</summary><p>No. Once downloaded, the Windows app works completely offline.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wood" style="position:absolute;left:0;right:0;margin-top:-34px"></div>
+  <div class="wrap"><span>© How To Plan? — made for cozy homes.</span><span>Floor plans · Furniture · 3D</span></div>
+</footer>
+<script src="config.js"></script>
+<script>
+  if (window.HTP_EXE_URL) document.querySelectorAll('a[href="downloads/HowToPlan.exe"]').forEach(function (a) { a.href = window.HTP_EXE_URL })
+</script>
+</body>
+</html>
